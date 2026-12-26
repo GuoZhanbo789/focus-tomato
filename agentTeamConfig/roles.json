@@ -1,0 +1,11 @@
+{
+  "_说明": "由 dsh-orchestrator-agent-team 自动生成。group 决定 wf 的同组判定；改成空会让这个角色无法参与评审。",
+  "_主Agent": {
+    "name": "lead",
+    "session": "session-aec503d5-7ed5-414b-8505-87ed801d83e8"
+  },
+  "groups": [
+    "番茄钟交付组"
+  ],
+  "roles": {}
+}
