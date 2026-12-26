@@ -1,5 +1,5 @@
 {
-  "_说明": "由 dsh-orchestrator-agent-team 自动生成。group 决定 wf 的同组判定；改成空会让这个角色无法参与评审。",
+  "_说明": "由 wf auto-mr 维护。group 决定 wf 的同组判定；改成空会让这个角色无法参与评审。三人小团队统一进「番茄钟交付组」，保证每张 PR 都有同组他人可评审。",
   "_主Agent": {
     "name": "lead",
     "session": "session-aec503d5-7ed5-414b-8505-87ed801d83e8"
@@ -7,5 +7,18 @@
   "groups": [
     "番茄钟交付组"
   ],
-  "roles": {}
+  "roles": {
+    "产品与体验设计": {
+      "bot_id": "bot_my4gescacffgf",
+      "group": "番茄钟交付组"
+    },
+    "前端工程师": {
+      "bot_id": "bot_my4gescakj4zb",
+      "group": "番茄钟交付组"
+    },
+    "测试工程师": {
+      "bot_id": "bot_my4gesca1cszw",
+      "group": "番茄钟交付组"
+    }
+  }
 }
