@@ -1,0 +1,15 @@
+{
+  "name": "focus-tomato",
+  "version": "0.1.0",
+  "private": true,
+  "description": "番茄专注钟 Focus Tomato — 一个零依赖、离线可用的专注计时小软件。",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#F6F0E4" />
+  <meta name="description" content="专注番茄钟 Focus Tomato — 一个零依赖、离线可用的专注计时器。" />
+  <title>专注番茄钟 Focus Tomato</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='15' r='7' fill='%23D94E2A'/%3E%3Cpath d='M12 7c-.2-1.5-.8-2.6-2-3.2.8-.2 1.4 0 2 .6.6-.6 1.2-.8 2-.6-1.2.6-1.8 1.7-2 3.2z' fill='%232F5D46'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app" data-testid="app" data-mode="focus">
+    <header class="app-header">
+      <div class="app-logo" aria-hidden="true">
+        <svg class="icon-tomato" viewBox="0 0 24 24" focusable="false">
+          <path d="M12 7.2c-.2-1.6-.8-2.7-2-3.3.8-.2 1.4 0 2 .6.6-.6 1.2-.8 2-.6-1.2.6-1.8 1.7-2 3.3z" />
+          <circle cx="12" cy="14.6" r="6.4" />
+        </svg>
+      </div>
+      <div class="app-titles">
+        <h1 class="app-title">专注番茄钟</h1>
+        <p class="app-subtitle">Focus Tomato</p>
+      </div>
+    </header>
+
+    <nav class="mode-group" role="group" aria-label="切换计时模式">
+      <button class="mode-button is-active" type="button" data-testid="mode-focus" data-mode="focus" aria-pressed="true">专注</button>
+      <button class="mode-button" type="button" data-testid="mode-short" data-mode="short" aria-pressed="false">短休息</button>
+      <button class="mode-button" type="button" data-testid="mode-long" data-mode="long" aria-pressed="false">长休息</button>
+    </nav>
+
+    <div class="cycle" data-testid="cycle" role="status" aria-label="当前处于第 1 个专注">
+      <span class="cycle-dot is-active" aria-hidden="true"></span>
+      <span class="cycle-dot" aria-hidden="true"></span>
+      <span class="cycle-dot" aria-hidden="true"></span>
+      <span class="cycle-dot" aria-hidden="true"></span>
+    </div>
+
+    <div class="ring-wrap">
+      <div
+        class="ring"
+        data-testid="progress-ring"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="1500"
+        aria-valuenow="1500"
+        aria-label="专注剩余时间"
+      >
+        <svg class="ring-svg" viewBox="0 0 220 220" aria-hidden="true" focusable="false">
+          <circle class="ring-track" cx="110" cy="110" r="100" />
+          <circle class="ring-bar" cx="110" cy="110" r="100" />
+        </svg>
+        <div class="ring-center">
+          <output class="timer-display" data-testid="timer-display" aria-live="off">25:00</output>
+          <span class="timer-mode-label" data-testid="mode-label">专注</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" type="button" data-testid="start-pause" aria-pressed="false" aria-label="开始计时">
+        <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M8 5.5v13l11-6.5z" />
+        </svg>
+        <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+        </svg>
+        <span class="btn-label">开始</span>
+      </button>
+      <button class="btn btn-secondary" type="button" data-testid="reset-button" aria-label="重置当前阶段">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 8 8h-2a6 6 0 1 1-1.76-4.24L14 10h6V4l-2.35 2.35z" />
+        </svg>
+        <span class="btn-label">重置</span>
+      </button>
+    </div>
+
+    <p class="completed" data-testid="completed-count-wrap">
+      <svg class="icon-tomato icon-tomato--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 7.2c-.2-1.6-.8-2.7-2-3.3.8-.2 1.4 0 2 .6.6-.6 1.2-.8 2-.6-1.2.6-1.8 1.7-2 3.3z" />
+        <circle cx="12" cy="14.6" r="6.4" />
+      </svg>
+      <span>已完成 <strong data-testid="completed-count">0</strong> 个专注</span>
+    </p>
+
+    <div class="status-message" data-testid="status-message" role="status" aria-live="polite" aria-atomic="true"></div>
+    <p class="empty-state" data-testid="empty-state">完成你的第一个番茄，开始专注</p>
+    <p class="storage-notice" data-testid="storage-notice" hidden>计数将不会在刷新后保留</p>
+
+    <p class="sr-only" data-testid="shortcuts-hint">快捷键：空格 开始/暂停，R 重置，1 / 2 / 3 切换模式。</p>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
